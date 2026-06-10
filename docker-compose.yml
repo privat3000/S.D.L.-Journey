@@ -1,0 +1,22 @@
+Команды для запуска
+Соберите Docker-образ:
+
+bash
+Копировать код
+docker build -t travel-planner .
+Создайте и запустите контейнер:
+
+bash
+Копировать код
+docker run -d -p 8000:8000 travel-planner
+Запустите генерацию данных (если нужно): В контейнере:
+
+bash
+Копировать код
+docker exec -it <container_id> python src/data_generator.py
+Обучите модель: В контейнере:
+
+bash
+Копировать код
+docker exec -it <container_id> python src/train_model.py
+Доступ к API: Откройте http://localhost:8000/docs, чтобы протестировать API.
